@@ -1,5 +1,5 @@
 import type { Database } from './connection.ts';
-import { config } from '../config.ts';
+import { config, onVercel } from '../config.ts';
 import { hashPassword } from '../lib/password.ts';
 import { categories, serviceTypes, states } from './seed-data/lookups.ts';
 import { services } from './seed-data/services.ts';
@@ -103,8 +103,12 @@ export function seed(db: Database): string[] {
         ]),
       ),
     );
+    const { email, password } = config.admin;
+    if (onVercel && (!email || !password)) {
+      console.warn('ADMIN_EMAIL and ADMIN_PASSWORD are not set, so admin login is turned off.');
+      return;
+    }
     fill('admin_users', () => {
-      const { email, password } = config.admin;
       if (!email || !password) {
         throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env to create the first administrator.');
       }

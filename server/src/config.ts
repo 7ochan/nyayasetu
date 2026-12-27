@@ -7,9 +7,12 @@ export const projectRoot = resolve(serverRoot, '..');
 
 const envPath = resolve(projectRoot, '.env');
 
+/** Vercel sets this. Its disk is read-only except /tmp, and settings come from the project's dashboard. */
+export const onVercel = Boolean(process.env.VERCEL);
+
 /** Creates .env from the example on first setup, so nothing has to be configured by hand. */
 export function ensureEnvFile(): boolean {
-  if (existsSync(envPath)) return false;
+  if (onVercel || existsSync(envPath)) return false;
   copyFileSync(resolve(projectRoot, '.env.example'), envPath);
   process.loadEnvFile(envPath);
   return true;
@@ -35,6 +38,8 @@ export const config = {
     return process.env.HOST || '127.0.0.1';
   },
   get databasePath() {
+    // Temporary on Vercel: each server instance has its own copy, lost when that instance stops.
+    if (onVercel) return '/tmp/nyayasetu.db';
     const value = process.env.DATABASE_PATH || './data/nyayasetu.db';
     return value === ':memory:' || isAbsolute(value) ? value : resolve(serverRoot, value);
   },
@@ -42,7 +47,7 @@ export const config = {
     return positiveNumber('SESSION_HOURS', 8);
   },
   get cookieSecure() {
-    return process.env.COOKIE_SECURE === 'true';
+    return onVercel || process.env.COOKIE_SECURE === 'true';
   },
   get admin() {
     return { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD };

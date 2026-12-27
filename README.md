@@ -1,6 +1,6 @@
 # NyayaSetu – Legal Aid & Citizen Rights Awareness Portal
 
-NyayaSetu helps people in India find free legal aid, understand common legal rights and see how a request for legal assistance works. It is an academic prototype that runs entirely on your own computer.
+NyayaSetu helps people in India find free legal aid, understand common legal rights and see how a request for legal assistance works. It is an academic prototype that runs on your own computer.
 
 > NyayaSetu is an educational legal awareness and legal aid discovery platform. It does not provide legal advice or replace consultation with a qualified legal professional.
 
@@ -47,6 +47,16 @@ These are local demo credentials, read from `.env` when the database is first cr
 | `npm run db:migrate` | Applies new files in `server/src/db/migrations` |
 | `npm run db:seed` | Fills any empty table. Never overwrites existing data. |
 | `npm run db:reset` | **Deletes all data**, including submitted requests, and starts again |
+
+## Deploy on Vercel
+
+`vercel.json` sets up the website and the API as two services in one project.
+
+1. Import the repository on Vercel, choose the multi-service project, and leave the root directory unchanged.
+2. Under Environment Variables, add `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Use a new, strong password, not the demo one above. Without both, the site works but admin login is off.
+3. Deploy.
+
+**Data does not last on Vercel.** SQLite needs a permanent disk, and Vercel only offers temporary space. Submitted requests, admin edits and logins can disappear at any time, or be missing from one page load to the next. The directory and guides are always there, because they are filled in again at each start. Use the deployed site to show the public pages, and run it locally to demonstrate requests and the admin dashboard. Lasting data would need a hosted database.
 
 ## How it is built
 
