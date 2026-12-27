@@ -1,0 +1,23 @@
+{
+  "name": "@nyayasetu/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/index.ts",
+    "start": "node --disable-warning=ExperimentalWarning src/index.ts",
+    "db:init": "node --disable-warning=ExperimentalWarning src/scripts/db.ts init",
+    "db:migrate": "node --disable-warning=ExperimentalWarning src/scripts/db.ts migrate",
+    "db:seed": "node --disable-warning=ExperimentalWarning src/scripts/db.ts seed",
+    "db:reset": "node --disable-warning=ExperimentalWarning src/scripts/db.ts reset",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  }
+}

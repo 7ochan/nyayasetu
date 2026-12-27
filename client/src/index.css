@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+
+@theme {
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-paper: #f6f7f9;
+  --color-line: #d6dce4;
+  --color-line-strong: #7d8896;
+  --color-ink: #17202c;
+  --color-muted: #525e6c;
+  --color-navy-50: #f0f4f9;
+  --color-navy-100: #dfe7f1;
+  --color-navy-200: #bccbe0;
+  --color-navy-700: #1f4373;
+  --color-navy-900: #10284a;
+  --color-navy-950: #0b1c35;
+  --color-green-50: #e9f4ed;
+  --color-green-700: #1c6a44;
+  --color-green-800: #155336;
+  --color-amber-50: #fcf3de;
+  --color-amber-800: #714700;
+  --color-red-50: #fcefee;
+  --color-red-700: #a3211c;
+
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-navy-900 text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy-700);
+    outline-offset: 2px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-white);
+  }
+  button, summary, select, label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility link {
+  @apply font-medium text-navy-700 underline decoration-navy-200 underline-offset-4 hover:decoration-navy-700;
+}
+@utility control {
+  @apply min-h-12 w-full rounded-sm border border-line-strong bg-white px-3 py-2.5 text-base text-ink disabled:bg-paper;
+}
+@utility rules {
+  @apply divide-y divide-line border-y border-line;
+}

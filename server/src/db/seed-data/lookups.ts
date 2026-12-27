@@ -1,0 +1,62 @@
+export const states: [name: string, kind: 'state' | 'union_territory'][] = [
+  ['Andaman and Nicobar Islands', 'union_territory'],
+  ['Andhra Pradesh', 'state'],
+  ['Arunachal Pradesh', 'state'],
+  ['Assam', 'state'],
+  ['Bihar', 'state'],
+  ['Chandigarh', 'union_territory'],
+  ['Chhattisgarh', 'state'],
+  ['Dadra and Nagar Haveli and Daman and Diu', 'union_territory'],
+  ['Delhi', 'union_territory'],
+  ['Goa', 'state'],
+  ['Gujarat', 'state'],
+  ['Haryana', 'state'],
+  ['Himachal Pradesh', 'state'],
+  ['Jammu and Kashmir', 'union_territory'],
+  ['Jharkhand', 'state'],
+  ['Karnataka', 'state'],
+  ['Kerala', 'state'],
+  ['Ladakh', 'union_territory'],
+  ['Lakshadweep', 'union_territory'],
+  ['Madhya Pradesh', 'state'],
+  ['Maharashtra', 'state'],
+  ['Manipur', 'state'],
+  ['Meghalaya', 'state'],
+  ['Mizoram', 'state'],
+  ['Nagaland', 'state'],
+  ['Odisha', 'state'],
+  ['Puducherry', 'union_territory'],
+  ['Punjab', 'state'],
+  ['Rajasthan', 'state'],
+  ['Sikkim', 'state'],
+  ['Tamil Nadu', 'state'],
+  ['Telangana', 'state'],
+  ['Tripura', 'state'],
+  ['Uttar Pradesh', 'state'],
+  ['Uttarakhand', 'state'],
+  ['West Bengal', 'state'],
+];
+
+export const serviceTypes: [slug: string, name: string][] = [
+  ['nalsa', 'National Legal Services Authority (NALSA)'],
+  ['slsa', 'State Legal Services Authority (SLSA)'],
+  ['dlsa', 'District Legal Services Authority (DLSA)'],
+  ['clinic', 'Legal aid clinic'],
+  ['other', 'Other legal assistance organisation'],
+];
+
+/** `keywords` are never shown; they let everyday words like "divorce" or "salary" find the right category. */
+export const categories = [
+  { slug: 'family', name: 'Family and marriage', description: 'Divorce, maintenance, child custody and inheritance.', keywords: 'divorce maintenance alimony custody separation inheritance will succession marriage husband wife' },
+  { slug: 'women', name: 'Women’s safety and rights', description: 'Domestic violence, harassment and dowry demands.', keywords: 'domestic violence dowry harassment posh abuse woman stalking' },
+  { slug: 'children', name: 'Children', description: 'Abuse, child labour, child marriage and schooling.', keywords: 'child minor pocso juvenile school education adoption' },
+  { slug: 'labour', name: 'Work and wages', description: 'Unpaid wages, dismissal and unsafe workplaces.', keywords: 'salary wages job employer employment termination fired dismissal bonus overtime worker labour maternity' },
+  { slug: 'consumer', name: 'Consumer complaints', description: 'Defective goods, poor service and unfair trade.', keywords: 'refund defective product service warranty overcharging shopping bill' },
+  { slug: 'property', name: 'Property and land', description: 'Land disputes, tenancy and eviction.', keywords: 'land house rent tenant landlord eviction property registration boundary' },
+  { slug: 'criminal', name: 'Police and criminal cases', description: 'Arrest, bail, FIRs and defence in court.', keywords: 'police arrest bail fir jail prison custody crime accused lawyer defence theft assault' },
+  { slug: 'cyber', name: 'Cybercrime', description: 'Online fraud, account misuse and harassment.', keywords: 'online fraud upi scam hacking hacked phishing otp bank internet' },
+  { slug: 'welfare', name: 'Pensions and welfare schemes', description: 'Pensions, ration cards and benefit claims.', keywords: 'pension ration scheme benefit disability certificate aadhaar compensation senior' },
+  { slug: 'discrimination', name: 'Caste and other discrimination', description: 'Caste atrocities and unequal treatment.', keywords: 'caste atrocity sc st scheduled tribe untouchability equality discrimination' },
+];
+
+export const allCategories = categories.map((category) => category.slug);
